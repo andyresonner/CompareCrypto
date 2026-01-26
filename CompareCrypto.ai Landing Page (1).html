@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompareCrypto.ai - AI-Powered Crypto Intelligence</title>
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --primary-dark: #00a8cc;
+            --accent: #7c3aed;
+            --accent-light: #a855f7;
+            --bg-dark: #0a0e27;
+            --bg-darker: #050812;
+            --surface: #1a1f3a;
+            --surface-light: #242c47;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b8d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 8, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            z-index: 100;
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--bg-dark);
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 48px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--surface);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 16px;
+            margin: 4rem auto;
+            max-width: 1200px;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-secondary);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 2rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--surface);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        .pricing-features li:before {
+            content: '✓ ';
+            color: var(--success);
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            margin: 6rem auto;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Form */
+        .email-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .email-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-darker);
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .hero-content {
+                padding: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Scroll reveal effect */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🚀 CompareCrypto.ai</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#cta">Waitlist</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Compare <span class="highlight">ANY Crypto</span> in Seconds</h1>
+            <p>Free crypto comparison tool with real-time data. Unlock AI trading insights and predictive signals with our premium tier.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('crypto-tool').scrollIntoView({ behavior: 'smooth' })">Try Free Tool</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('cta').scrollIntoView()">Premium Access</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Crypto Comparison Dashboard -->
+    <section id="crypto-tool" style="max-width: 1400px; margin: 4rem auto; padding: 0;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Live Crypto Intelligence</h2>
+            <p style="color: var(--text-secondary); font-size: 1.05rem;">See how cryptocurrencies stack up in real-time</p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div style="background: var(--surface); border: 1px solid rgba(0, 212, 255, 0.1); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; backdrop-filter: blur(10px);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; flex-wrap: wrap;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.6rem; color: var(--text-secondary); font-weight: 500; font-size: 0.9rem;">SELECT ASSETS TO COMPARE</label>
+                    <input type="text" id="search-crypto" placeholder="Search: bitcoin, ethereum, solana, cardano..." style="width: 100%; padding: 0.9rem; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.2); background: var(--bg-dark); color: var(--text-primary); font-size: 0.95rem; transition: all 0.3s ease;" onfocus="this.style.borderColor='var(--primary)'; this.style.boxShadow='0 0 20px rgba(0, 212, 255, 0.2)'" onblur="this.style.borderColor='rgba(0, 212, 255, 0.2)'; this.style.boxShadow='none'">
+                </div>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                    <button onclick="addPreset('bitcoin')" style="padding: 0.6rem 1.2rem; background: rgba(0, 212, 255, 0.15); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 8px; color: var(--primary); cursor: pointer; font-weight: 500; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(0, 212, 255, 0.25)'" onmouseout="this.style.background='rgba(0, 212, 255, 0.15)'">₿ Bitcoin</button>
+                    <button onclick="addPreset('ethereum')" style="padding: 0.6rem 1.2rem; background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(124, 58, 237, 0.3); border-radius: 8px; color: var(--accent-light); cursor: pointer; font-weight: 500; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(124, 58, 237, 0.25)'" onmouseout="this.style.background='rgba(124, 58, 237, 0.15)'">Ξ Ethereum</button>
+                    <button onclick="addPreset('solana')" style="padding: 0.6rem 1.2rem; background: rgba(168, 75, 47, 0.15); border: 1px solid rgba(168, 75, 47, 0.3); border-radius: 8px; color: #ffa577; cursor: pointer; font-weight: 500; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(168, 75, 47, 0.25)'" onmouseout="this.style.background='rgba(168, 75, 47, 0.15)'">◎ Solana</button>
+                </div>
+                <button class="btn btn-primary" onclick="compareNow()" style="padding: 0.9rem 2rem; white-space: nowrap;">Compare</button>
+            </div>
+        </div>
+
+        <!-- Default Dashboard (Pre-loaded) -->
+        <div id="default-dashboard" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+            <!-- Bitcoin Card -->
+            <div class="feature-card reveal" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, rgba(0, 212, 255, 0.02) 100%); border: 1px solid rgba(0, 212, 255, 0.15); overflow: hidden;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <h3 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 0.2rem;">Bitcoin</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">BTC</p>
+                    </div>
+                    <div style="font-size: 2.5rem; opacity: 0.8;">₿</div>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <canvas id="chart-btc" style="max-height: 160px; margin-bottom: 1rem;"></canvas>
+                    <div style="display: flex; justify-content: space-between; gap: 1rem;">
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem;">Current Price</p>
+                            <h2 style="font-size: 1.8rem; color: var(--text-primary);">$42,483</h2>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem;">24h Change</p>
+                            <p style="color: var(--success); font-weight: 600; font-size: 1.3rem;">+1.24% 📈</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(0, 212, 255, 0.1);">
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">Market Cap</p>
+                        <p style="color: var(--text-primary); font-weight: 500;">$835.2B</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">24h Volume</p>
+                        <p style="color: var(--text-primary); font-weight: 500;">$28.5B</p>
+                    </div>
+                </div>
+                <div style="padding: 0.8rem; background: rgba(0, 212, 255, 0.05); border-radius: 8px; margin-top: 1rem; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+                    🔒 AI Sentiment & Whale Tracking — Premium Only
+                </div>
+            </div>
+
+            <!-- Ethereum Card -->
+            <div class="feature-card reveal" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(124, 58, 237, 0.02) 100%); border: 1px solid rgba(124, 58, 237, 0.15); overflow: hidden;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <h3 style="font-size: 1.4rem; color: var(--accent-light); margin-bottom: 0.2rem;">Ethereum</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">ETH</p>
+                    </div>
+                    <div style="font-size: 2.5rem; opacity: 0.8;">Ξ</div>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <canvas id="chart-eth" style="max-height: 160px; margin-bottom: 1rem;"></canvas>
+                    <div style="display: flex; justify-content: space-between; gap: 1rem;">
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem;">Current Price</p>
+                            <h2 style="font-size: 1.8rem; color: var(--text-primary);">$2,279</h2>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem;">24h Change</p>
+                            <p style="color: #ff6b6b; font-weight: 600; font-size: 1.3rem;">-0.82% 📉</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(124, 58, 237, 0.1);">
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">Market Cap</p>
+                        <p style="color: var(--text-primary); font-weight: 500;">$273.6B</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">24h Volume</p>
+                        <p style="color: var(--text-primary); font-weight: 500;">$15.2B</p>
+                    </div>
+                </div>
+                <div style="padding: 0.8rem; background: rgba(124, 58, 237, 0.05); border-radius: 8px; margin-top: 1rem; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+                    🔒 AI Sentiment & Whale Tracking — Premium Only
+                </div>
+            </div>
+
+            <!-- Solana Card -->
+            <div class="feature-card reveal" style="background: linear-gradient(135deg, rgba(168, 75, 47, 0.08) 0%, rgba(168, 75, 47, 0.02) 100%); border: 1px solid rgba(168, 75, 47, 0.15); overflow: hidden;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <h3 style="font-size: 1.4rem; color: #ffa577; margin-bottom: 0.2rem;">Solana</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">SOL</p>
+                    </div>
+                    <div style="font-size: 2.5rem; opacity: 0.8;">◎</div>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <canvas id="chart-sol" style="max-height: 160px; margin-bottom: 1rem;"></canvas>
+                    <div style="display: flex; justify-content: space-between; gap: 1rem;">
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem;">Current Price</p>
+                            <h2 style="font-size: 1.8rem; color: var(--text-primary);">$195.28</h2>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem;">24h Change</p>
+                            <p style="color: var(--success); font-weight: 600; font-size: 1.3rem;">+2.15% 📈</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(168, 75, 47, 0.1);">
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">Market Cap</p>
+                        <p style="color: var(--text-primary); font-weight: 500;">$79.8B</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">24h Volume</p>
+                        <p style="color: var(--text-primary); font-weight: 500;">$8.3B</p>
+                    </div>
+                </div>
+                <div style="padding: 0.8rem; background: rgba(168, 75, 47, 0.05); border-radius: 8px; margin-top: 1rem; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+                    🔒 AI Sentiment & Whale Tracking — Premium Only
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Container (Hidden until custom search) -->
+        <div id="comparison-results" style="display: none; margin-top: 2rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;" id="custom-results"></div>
+            <p style="text-align: center; color: var(--text-secondary); margin-top: 2rem; font-size: 0.9rem;">💡 <strong>Tip:</strong> Upgrade to Premium to unlock AI-powered sentiment analysis, predictive signals, and whale tracking!</p>
+        </div>
+
+        <div id="comparison-error" style="text-align: center; color: #ff6b6b; display: none; background: rgba(255, 107, 107, 0.1); padding: 1.5rem; border-radius: 8px; margin-top: 2rem; border: 1px solid rgba(255, 107, 107, 0.3);"></div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>Why <span class="highlight">CompareCrypto.ai</span>?</h2>
+            <p>Free tools for everyone. Premium insights for serious traders.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">📊</div>
+                <h3>Free: Real-Time Comparisons</h3>
+                <p>Compare unlimited cryptocurrencies across 50+ metrics. Price, volume, on-chain activity—instantly. No paywall.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🧠</div>
+                <h3>Premium: Sentiment Analysis</h3>
+                <p>Real-time social sentiment tracking. Know what the market is saying before price moves. Beat the hype cycle.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">⚡</div>
+                <h3>Premium: Predictive Signals</h3>
+                <p>AI models trained on 10+ years of crypto data. Get trading signals, trend forecasts, and risk indicators instantly.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🔗</div>
+                <h3>Premium: On-Chain Intelligence</h3>
+                <p>Track whale wallets, exchange flows, developer activity. See what smart money is doing before they move.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">📱</div>
+                <h3>Free: Multi-Exchange Data</h3>
+                <p>Aggregate data from Binance, Coinbase, Kraken, DEXs. One unified view of liquidity and trading patterns.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">⚙️</div>
+                <h3>Premium: Custom Alerts & Webhooks</h3>
+                <p>Set alerts on price, sentiment, volume. Integrate with your trading bots. Never miss an opportunity again.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <h3>10,000+</h3>
+            <p>Cryptos Tracked</p>
+        </div>
+        <div class="stat-item">
+            <h3>50ms</h3>
+            <p>Data Latency</p>
+        </div>
+        <div class="stat-item">
+            <h3>99.9%</h3>
+            <p>Uptime SLA</p>
+        </div>
+        <div class="stat-item">
+            <h3>5M+</h3>
+            <p>Data Points/Day</p>
+        </div>
+    </section>        <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-title">
+            <h2>Free Forever, <span class="highlight">Premium Optional</span></h2>
+            <p>Use our free comparison tool forever. Upgrade for AI insights when you're ready.</p>
+        </div>
+
+        <!-- Billing Toggle -->
+        <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin-bottom: 3rem;">
+            <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                <input type="radio" name="billing" value="monthly" onchange="toggleBilling()" style="cursor: pointer;">
+                <span style="color: var(--text-secondary);">Monthly</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                <input type="radio" name="billing" value="annual" checked onchange="toggleBilling()" style="cursor: pointer;">
+                <span style="color: var(--text-primary);">Annual</span>
+                <span style="background: var(--success); color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">SAVE 20%</span>
+            </label>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card reveal">
+                <h3>Free</h3>
+                <div class="price">$0</div>
+                <div class="price-period">Forever free</div>
+                <ul class="pricing-features">
+                    <li>Unlimited Crypto Comparisons</li>
+                    <li>Real-time Price Data</li>
+                    <li>Multi-Exchange Aggregation</li>
+                    <li>Basic Charts & Metrics</li>
+                    <li>Email Alerts (Basic)</li>
+                    <li>Save Watchlists</li>
+                </ul>
+                <button class="btn btn-secondary" style="width: 100%; cursor: pointer;" onclick="document.getElementById('crypto-tool').scrollIntoView({ behavior: 'smooth' })">Start Comparing</button>
+            </div>
+
+            <div class="pricing-card featured reveal">
+                <div class="pricing-badge">POPULAR</div>
+                <h3>Pro</h3>
+                <div id="pro-price" class="price">$23</div>
+                <div id="pro-period" class="price-period">/month, billed annually</div>
+                <ul class="pricing-features">
+                    <li>Everything in Free</li>
+                    <li>AI Predictive Signals</li>
+                    <li>Advanced Sentiment Analysis</li>
+                    <li>On-Chain Intelligence</li>
+                    <li>Smart Alerts & Webhooks</li>
+                    <li>API Access (10k/day)</li>
+                    <li>Priority Support</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%; cursor: pointer; padding: 1.2rem 2.5rem; font-size: 1.05rem; font-weight: 700; box-shadow: 0 12px 40px rgba(0, 212, 255, 0.3);" onclick="openWaitlist()">🔓 Unlock AI Insights</button>
+                <p style="text-align: center; color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.8rem;">Includes: Sentiment Analysis, Whale Tracking, On-Chain Intelligence</p>
+            </div>
+
+            <div class="pricing-card reveal">
+                <h3>Enterprise</h3>
+                <div class="price">Custom</div>
+                <div class="price-period">Custom deployment</div>
+                <ul class="pricing-features">
+                    <li>Everything in Pro</li>
+                    <li>Custom AI Models</li>
+                    <li>Dedicated API Keys</li>
+                    <li>99.99% SLA</li>
+                    <li>White-Label Options</li>
+                    <li>Custom Data Feeds</li>
+                    <li>24/7 Dedicated Support</li>
+                </ul>
+                <button class="btn btn-secondary" style="width: 100%; cursor: pointer;" onclick="openWaitlist()">Join Waitlist</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <h2>Unlock AI Trading Insights</h2>
+        <p>Join our waitlist for premium access. Be first to get predictive signals, sentiment analysis, and on-chain intelligence.</p>
+        <form class="email-form" onsubmit="handleWaitlist(event)">
+            <input type="email" class="email-input" placeholder="your@email.com" required>
+            <button type="submit" class="btn btn-primary">Join Waitlist</button>
+        </form>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem;">🎁 First 500 waitlist members get 50% off 1 year</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#">API Docs</a></li>
+                    <li><a href="#">Roadmap</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CompareCrypto.ai. All rights reserved. | Not financial advice.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        function scrollToFeatures() {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Waitlist handler
+        function handleWaitlist(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            // Simulate API call
+            alert(`🎉 You're on the premium waitlist!\n\nEmail: ${email}\n\nAI insights launching Q1 2025. Get 50% off when it's ready!`);
+            event.target.reset();
+        }
+
+        // Open waitlist function for buttons
+        function openWaitlist() {
+            document.getElementById('cta').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Toggle billing period
+        function toggleBilling() {
+            const selectedBilling = document.querySelector('input[name="billing"]:checked').value;
+            const proPriceEl = document.getElementById('pro-price');
+            const proPeriodEl = document.getElementById('pro-period');
+
+            if (selectedBilling === 'monthly') {
+                proPriceEl.textContent = '$29';
+                proPeriodEl.textContent = '/month, billed monthly';
+            } else {
+                proPriceEl.textContent = '$23';
+                proPeriodEl.textContent = '/month, billed annually';
+            }
+        }
+
+        // Initialize charts on page load
+        window.addEventListener('load', function() {
+            initializeCharts();
+        });
+
+        // Chart data
+        const chartData = {
+            bitcoin: [42925, 42496, 42921, 42492, 42916, 42487, 42912, 42483],
+            ethereum: [2308, 2280, 2308, 2279, 2308, 2279, 2307, 2279],
+            solana: [199, 195, 199, 195, 199, 195, 199, 195]
+        };
+
+        const labels = ['12/23', '12/24', '12/25', '12/26', '12/27', '12/28', '12/29', '12/30'];
+
+        function initializeCharts() {
+            createChart('chart-btc', chartData.bitcoin, labels, 'Bitcoin', '#00d4ff');
+            createChart('chart-eth', chartData.ethereum, labels, 'Ethereum', '#a855f7');
+            createChart('chart-sol', chartData.solana, labels, 'Solana', '#ffa577');
+        }
+
+        function createChart(canvasId, data, labels, title, color) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 150);
+            gradient.addColorStop(0, color + '30');
+            gradient.addColorStop(1, color + '05');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: title,
+                        data: data,
+                        borderColor: color,
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        pointHoverRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(5, 8, 18, 0.9)',
+                            borderColor: color,
+                            borderWidth: 1,
+                            padding: 12,
+                            titleColor: '#fff',
+                            bodyColor: '#b0b8d4',
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: false
+                        },
+                        y: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function addPreset(crypto) {
+            document.getElementById('search-crypto').value = crypto;
+        }
+
+        // Crypto comparison function
+        async function compareNow() {
+            const searchValue = document.getElementById('search-crypto').value.toLowerCase().trim();
+
+            if (!searchValue) {
+                showError('Please enter a cryptocurrency name');
+                return;
+            }
+
+            const cryptos = searchValue.split(',').map(c => c.trim()).slice(0, 3);
+
+            if (cryptos.length === 0) {
+                showError('Please enter at least one cryptocurrency');
+                return;
+            }
+
+            document.getElementById('comparison-results').style.display = 'none';
+            document.getElementById('comparison-error').style.display = 'none';
+
+            try {
+                const results = await Promise.all(cryptos.map(crypto => fetchCryptoData(crypto)));
+                const validResults = results.filter(r => r !== null);
+
+                if (validResults.length > 0) {
+                    displayResults(validResults);
+                    document.getElementById('comparison-results').style.display = 'block';
+                    document.getElementById('crypto-tool').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    showError('Cryptocurrency not found. Try: bitcoin, ethereum, solana, cardano, ripple, dogecoin, etc.');
+                }
+            } catch (error) {
+                showError('Error fetching data. Please try again.');
+            }
+        }
+
+        async function fetchCryptoData(name) {
+            try {
+                const response = await fetch(`https://api.coingecko.com/api/v3/simple/data?ids=${name}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true`);
+                const data = await response.json();
+                
+                if (data[name]) {
+                    return {
+                        name: name.charAt(0).toUpperCase() + name.slice(1),
+                        price: data[name].usd,
+                        market_cap: data[name].usd_market_cap,
+                        volume_24h: data[name].usd_24h_vol,
+                        change_24h: data[name].usd_24h_change
+                    };
+                }
+            } catch (error) {
+                return null;
+            }
+            return null;
+        }
+
+        function displayResults(dataArray) {
+            const resultsContainer = document.getElementById('custom-results');
+            resultsContainer.innerHTML = '';
+
+            const colors = ['#00d4ff', '#a855f7', '#ffa577'];
+
+            dataArray.forEach((data, index) => {
+                const color = colors[index % colors.length];
+                resultsContainer.innerHTML += createPremiumCard(data, color);
+            });
+        }
+
+        function createPremiumCard(data, color) {
+            const changeColor = data.change_24h >= 0 ? 'var(--success)' : '#ff6b6b';
+            const changeEmoji = data.change_24h >= 0 ? '📈' : '📉';
+
+            return `
+                <div class="feature-card" style="background: linear-gradient(135deg, ${color}15 0%, ${color}05 100%); border: 1px solid ${color}40; overflow: hidden;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <div>
+                            <h3 style="font-size: 1.4rem; color: ${color}; margin-bottom: 0.2rem;">${data.name}</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">${data.name.substring(0, 3).toUpperCase()}</p>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem;">Current Price</p>
+                                <h2 style="font-size: 1.8rem; color: var(--text-primary);">$${data.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</h2>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem;">24h Change</p>
+                                <p style="color: ${changeColor}; font-weight: 600; font-size: 1.3rem;">${changeEmoji} ${data.change_24h.toFixed(2)}%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid ${color}20;">
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">Market Cap</p>
+                            <p style="color: var(--text-primary); font-weight: 500;">$${(data.market_cap / 1e9).toFixed(1)}B</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">24h Volume</p>
+                            <p style="color: var(--text-primary); font-weight: 500;">$${(data.volume_24h / 1e9).toFixed(1)}B</p>
+                        </div>
+                    </div>
+                    <div style="padding: 0.8rem; background: ${color}0f; border-radius: 8px; margin-top: 1rem; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+                        🔒 AI Sentiment & Whale Tracking — Premium Only
+                    </div>
+                </div>
+            `;
+        }
+
+        function showError(message) {
+            document.getElementById('comparison-error').textContent = message;
+            document.getElementById('comparison-error').style.display = 'block';
+            document.getElementById('comparison-results').style.display = 'none';
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Add some interactivity
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 20px 50px rgba(0, 212, 255, 0.2)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 20px 40px rgba(0, 212, 255, 0.1)';
+            });
+        });
+    </script>
+</body>
+</html>
