@@ -1033,7 +1033,7 @@
 
         async function fetchCryptoData(name) {
             try {
-                const response = await fetch(`https://api.coingecko.com/api/v3/simple/data?ids=${name}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true`);
+                const response = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${name}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true`);
                 const data = await response.json();
                 
                 if (data[name]) {
@@ -1139,3 +1139,4 @@
     </script>
 </body>
 </html>
+
